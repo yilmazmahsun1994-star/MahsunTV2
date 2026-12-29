@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zemin">#0A1428</color>
+    <color name="vurgu">#FF7A1A</color>
+    <color name="camgobegi">#35E0FF</color>
+    <color name="soluk">#9FB3D1</color>
+
+    <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/zemin</item>
+        <item name="android:colorAccent">@color/vurgu</item>
+        <item name="android:colorPrimary">@color/zemin</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

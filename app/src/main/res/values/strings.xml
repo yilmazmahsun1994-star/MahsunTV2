@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uygulama_adi">Mahsun TV Browmuser</string>
+    <string name="acilis_yazisi">MAHSUN TV SPORTS SUNAR</string>
+    <string name="kapanis_yazisi">MAHSUN TV SPORTS GÜLE GÜLE</string>
+    <string name="adres_ipucu">Adres yazın veya arayın</string>
+    <string name="son_kullanilanlar">Son kullanılanlar</string>
+    <string name="gecmis">Geçmiş</string>
+</resources>
