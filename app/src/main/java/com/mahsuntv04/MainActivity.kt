@@ -385,6 +385,9 @@ class MainActivity : Activity(), ImlecDenetleyici.Dinleyici {
             adapter = panelAdaptoru
         }
         panel.setOnClickListener { panelKapat() }
+        // Panel açıkken kaydırma ve üzerine gelme olayları arkadaki sayfaya geçmesin
+        panel.setOnGenericMotionListener { _, _ -> true }
+        menu.setOnGenericMotionListener { _, _ -> true }
         findViewById<View>(R.id.panelKapat).setOnClickListener { panelKapat() }
     }
 
@@ -689,6 +692,16 @@ class MainActivity : Activity(), ImlecDenetleyici.Dinleyici {
 
         override fun onPageStarted(view: WebView, url: String, simge: Bitmap?) {
             sayfaAlani = Adresler.alan(url)
+            korumaEkle(view)
+        }
+
+        override fun onPageCommitVisible(view: WebView, url: String) = korumaEkle(view)
+
+        /**
+         * Eski WebView'ler belge başında betik çalıştıramaz. onPageStarted anında ekleme önceki belgeye
+         * denk gelebildiği için sonraki aşamalarda yinelenir; betik aynı belgede ikinci kez çalışmaz.
+         */
+        private fun korumaEkle(view: WebView) {
             if (!baslangicJsVar) view.evaluateJavascript(korumaJs, null)
         }
 
@@ -699,6 +712,7 @@ class MainActivity : Activity(), ImlecDenetleyici.Dinleyici {
         }
 
         override fun onPageFinished(view: WebView, url: String) {
+            korumaEkle(view)
             baslikGeldi(view, view.title)
         }
 

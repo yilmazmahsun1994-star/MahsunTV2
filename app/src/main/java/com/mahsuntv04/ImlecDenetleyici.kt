@@ -170,6 +170,8 @@ class ImlecDenetleyici(
         yerlestir()
         goster()
         dinleyici.imlecTasindi(fizik.x, fizik.y)
+        // Menü yerine kayınca altındaki tuş vurgulansın
+        imlec.postDelayed({ isaretci(MotionEvent.ACTION_HOVER_MOVE) }, 200)
     }
 
     /** Pencere odağı gidince tuş bırakma olayı gelmez; imleç takılı kalmasın */
